@@ -1,0 +1,307 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d18">
+  <title>LifeVault 2.0 — Personal Command Center</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <a class="brand" href="#" data-nav="dashboard">
+      <span class="brand-icon">L</span>
+      <span>LifeVault<small data-i18n="brandSubtitle">PERSONAL COMMAND CENTER</small></span>
+    </a>
+
+    <p class="nav-label" data-i18n="workspace">WORKSPACE</p>
+    <nav class="navigation">
+      <button class="nav-item active" data-nav="dashboard">
+        <span>◫</span> <span data-i18n="dashboard">Dashboard</span>
+      </button>
+      <button class="nav-item" data-nav="activities">
+        <span>◷</span> <span data-i18n="activities">Activities</span>
+      </button>
+      <button class="nav-item" data-nav="calendar">
+        <span>▦</span> <span data-i18n="calendar">Calendar</span>
+      </button>
+      <button class="nav-item" data-nav="analytics">
+        <span>▥</span> <span data-i18n="analytics">Analytics</span>
+      </button>
+    </nav>
+
+    <p class="nav-label" data-i18n="preferences">PREFERENCES</p>
+    <nav class="navigation">
+      <button class="nav-item" data-nav="settings">
+        <span>⚙</span> <span data-i18n="settings">Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-note">
+        <span class="note-icon">✦</span>
+        <strong data-i18n="smallSteps">Small steps matter.</strong>
+        <p data-i18n="consistency">Build consistency. Make progress every day.</p>
+      </div>
+      <div class="sidebar-footer" data-i18n="version">LifeVault 2.0 · Version 2.0</div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" data-i18n="personalSpace">YOUR PERSONAL SPACE</p>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="today-label" data-i18n="yourProgress">YOUR TIME. YOUR PROGRESS.</span>
+        <button id="theme" class="icon-btn" aria-label="Toggle theme" data-i18n-title="toggleTheme">☼</button>
+      </div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="welcome-panel">
+        <div>
+          <p class="eyebrow" data-i18n="timeProgress">PERSONAL TIME & PROGRESS</p>
+          <h2 data-i18n="makeToday">Make today count.</h2>
+          <p data-i18n="focusedSessions">Every focused session brings you closer to your goals.</p>
+          <button class="primary" id="dashboardNew" data-i18n="createActivity">＋ Create an activity</button>
+        </div>
+        <div class="welcome-decoration">✦</div>
+      </div>
+
+      <div class="stats">
+        <article>
+          <small data-i18n="totalActivities">Total activities</small>
+          <strong id="total">0</strong>
+          <span class="stat-caption" data-i18n="goalsInVault">Goals in your vault</span>
+        </article>
+        <article>
+          <small data-i18n="completed">Completed</small>
+          <strong id="completed">0</strong>
+          <span class="stat-caption" data-i18n="goalsAchieved">Goals achieved</span>
+        </article>
+        <article>
+          <small data-i18n="timeInvested">Time invested</small>
+          <strong id="hours">0.0h</strong>
+          <span class="stat-caption" data-i18n="timeGrowing">Time spent growing</span>
+        </article>
+      </div>
+
+      <div class="panel dashboard-tip">
+        <div class="tip-symbol">✧</div>
+        <div>
+          <h3 data-i18n="progressStarts">Your progress starts here</h3>
+          <p data-i18n="createTrackWatch">Create an activity, track your time and watch your progress grow.</p>
+        </div>
+        <button class="secondary" data-nav="activities" data-i18n="viewActivities">View activities →</button>
+      </div>
+    </section>
+
+    <section class="page" id="page-activities">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-i18n="yourRoutine">YOUR ROUTINE</p>
+          <h2 data-i18n="myActivities">My activities</h2>
+          <p class="muted" data-i18n="manageGoals">Manage goals, sessions and progress.</p>
+        </div>
+        <button id="new" class="primary" data-i18n="addActivity">＋ Add activity</button>
+      </div>
+      <div id="activities" class="activities">
+        <p class="empty" data-i18n="emptyActivities">Your activities will appear here. Add your first goal to begin.</p>
+      </div>
+    </section>
+
+    <!-- NEW CALENDAR PAGE -->
+    <section class="page" id="page-calendar">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-i18n="calendarEyebrow">PLAN YOUR ROUTINE</p>
+          <h2 data-i18n="calendar">Calendar</h2>
+          <p class="muted" data-i18n="calendarDescription">Choose comfortable days and times for your activities.</p>
+        </div>
+      </div>
+
+      <div class="panel calendar-panel">
+        <div class="calendar-toolbar">
+          <button class="secondary" id="previousMonth" type="button" aria-label="Previous month">←</button>
+          <h2 id="calendarMonth">Month Year</h2>
+          <button class="secondary" id="nextMonth" type="button" aria-label="Next month">→</button>
+        </div>
+
+        <div class="calendar-weekdays" id="calendarWeekdays">
+          <span>Sun</span>
+          <span>Mon</span>
+          <span>Tue</span>
+          <span>Wed</span>
+          <span>Thu</span>
+          <span>Fri</span>
+          <span>Sat</span>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid">
+          <!-- Calendar dates are created by app.js -->
+        </div>
+
+        <div class="calendar-legend">
+          <span class="calendar-dot"></span>
+          <span data-i18n="scheduledDay">Scheduled activity</span>
+        </div>
+      </div>
+
+      <div class="panel schedule-panel">
+        <h3 data-i18n="selectedDate">Selected date</h3>
+        <p id="selectedDateLabel" class="muted">Choose a date on the calendar.</p>
+        <div id="calendarEvents">
+          <p class="empty" data-i18n="noScheduledActivities">No activities scheduled for this date.</p>
+        </div>
+      </div>
+
+      <div class="panel schedule-panel">
+        <h3 data-i18n="manageSchedules">Manage your schedules</h3>
+        <p class="muted" data-i18n="scheduleInstructions">Set recurring days and reminder times from your activity cards.</p>
+        <div id="scheduleOverview"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-analytics">
+      <div class="panel placeholder-panel">
+        <div class="placeholder-icon">▥</div>
+        <h2 data-i18n="analyticsWorkspace">Your analytics workspace</h2>
+        <p data-i18n="analyticsDescription">Activity insights, time distribution and progress charts will be connected to your saved data in the next step.</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="panel settings-panel">
+        <p class="eyebrow" data-i18n="personalize">PERSONALIZE YOUR SPACE</p>
+        <h2 data-i18n="appearance">Appearance</h2>
+        <p class="muted" data-i18n="chooseTheme">Choose the theme that feels right for you.</p>
+        <button class="secondary" id="settingsTheme" data-i18n="toggleThemeButton">☼ Toggle light / dark theme</button>
+
+        <div class="language-setting" style="margin-top:28px">
+          <h2 data-i18n="language">Language</h2>
+          <p class="muted" data-i18n="chooseLanguage">Choose the language for the entire application.</p>
+          <select id="languageSelect" aria-label="Language">
+            <option value="en">English</option>
+            <option value="pt">Português (Brasil)</option>
+          </select>
+        </div>
+
+        <!-- NEW NOTIFICATION SETTINGS -->
+        <div class="language-setting" style="margin-top:28px">
+          <h2 data-i18n="notifications">Notifications</h2>
+          <p class="muted" data-i18n="notificationDescription">Allow LifeVault to send activity reminders.</p>
+          <button class="secondary" id="enableNotifications" type="button" data-i18n="enableNotifications">Enable notifications</button>
+          <p id="notificationStatus" class="muted" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<dialog id="activityDialog">
+  <form id="activityForm">
+    <div class="section-head">
+      <h2 data-i18n="newActivity">New activity</h2>
+      <button type="button" id="close" class="icon-btn" aria-label="Close">×</button>
+    </div>
+
+    <label>
+      <span data-i18n="activityName">Activity name</span>
+      <input id="name" maxlength="79" required placeholder="e.g. Read Atomic Habits" data-i18n-placeholder="namePlaceholder">
+    </label>
+
+    <label>
+      <span data-i18n="activityType">Activity type</span>
+      <select id="type">
+        <option value="1" data-i18n="reading">Reading</option>
+        <option value="2" data-i18n="learning">Learning</option>
+        <option value="3" data-i18n="general">General</option>
+      </select>
+    </label>
+
+    <label id="targetLabel">
+      <span id="targetLabelText" data-i18n="totalPages">Total pages</span>
+      <input id="target" type="number" min="0.01" step="any" required>
+    </label>
+
+    <label id="progressLabel">
+      <span data-i18n="currentPage">Current page</span>
+      <input id="progress" type="number" min="0" step="any" value="0">
+    </label>
+
+    <label>
+      <span data-i18n="availableHours">Available hours per day</span>
+      <input id="daily" type="number" min="0.01" max="24" step="any" value="1" required>
+    </label>
+
+    <label>
+      <span data-i18n="daysPerWeek">Days per week</span>
+      <input id="days" type="number" min="1" max="7" value="5" required>
+    </label>
+
+    <label>
+      <span data-i18n="energyLevel">Energy level</span>
+      <select id="energy">
+        <option value="1" data-i18n="low">Low</option>
+        <option value="2" selected data-i18n="medium">Medium</option>
+        <option value="3" data-i18n="high">High</option>
+      </select>
+    </label>
+
+    <button class="primary full" type="submit" data-i18n="createActivity">Create activity</button>
+  </form>
+</dialog>
+
+<!-- NEW SCHEDULE DIALOG -->
+<dialog id="scheduleDialog">
+  <form id="scheduleForm">
+    <div class="section-head">
+      <h2 data-i18n="scheduleActivity">Schedule activity</h2>
+      <button type="button" id="closeSchedule" class="icon-btn" aria-label="Close">×</button>
+    </div>
+
+    <p id="scheduleActivityName" class="muted"></p>
+
+    <label>
+      <span data-i18n="reminderTime">Reminder time</span>
+      <input id="reminderTime" type="time" value="17:00" required>
+    </label>
+
+    <label>
+      <span data-i18n="repeatDays">Repeat on these days</span>
+    </label>
+
+    <div class="schedule-days" id="scheduleDays">
+      <label><input type="checkbox" value="1"><span data-i18n="monday">Monday</span></label>
+      <label><input type="checkbox" value="2"><span data-i18n="tuesday">Tuesday</span></label>
+      <label><input type="checkbox" value="3"><span data-i18n="wednesday">Wednesday</span></label>
+      <label><input type="checkbox" value="4"><span data-i18n="thursday">Thursday</span></label>
+      <label><input type="checkbox" value="5"><span data-i18n="friday">Friday</span></label>
+      <label><input type="checkbox" value="6"><span data-i18n="saturday">Saturday</span></label>
+      <label><input type="checkbox" value="0"><span data-i18n="sunday">Sunday</span></label>
+    </div>
+
+    <label>
+      <span data-i18n="startDate">Start date</span>
+      <input id="scheduleStartDate" type="date" required>
+    </label>
+
+    <label class="schedule-enabled">
+      <input id="scheduleEnabled" type="checkbox" checked>
+      <span data-i18n="reminderEnabled">Enable this schedule and reminder</span>
+    </label>
+
+    <button class="primary full" type="submit" data-i18n="saveSchedule">Save schedule</button>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
