@@ -959,3 +959,6 @@ button:focus-visible {
 .auth-message { min-height:1.2em; margin:12px 0 0; color:var(--red); font-size:.8rem; line-height:1.5; }
 .signed-in-email { color:var(--muted); font-size:.75rem; }
 @media(max-width:480px) { .auth-card { padding:25px 20px; } .signed-in-email { display:none; } }
+[hidden] {
+  display: none !important;
+}
