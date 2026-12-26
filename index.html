@@ -9,7 +9,26 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="layout">
+<section id="authScreen" class="auth-screen" aria-live="polite">
+  <div class="auth-card">
+    <div class="auth-brand"><span class="brand-icon">L</span><div><strong>LifeVault</strong><small>YOUR PERSONAL SPACE</small></div></div>
+    <p class="eyebrow">WELCOME TO YOUR SPACE</p>
+    <h1 id="authHeading">Sign in to LifeVault</h1>
+    <p class="auth-subtitle" id="authSubtitle">Your goals and progress, all in one place.</p>
+    <form id="authForm" novalidate>
+      <label id="authNameWrap" hidden>Full name<input id="authName" type="text" autocomplete="name" placeholder="Your name"></label>
+      <label>Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+      <button class="primary full" id="authSubmit" type="submit">Sign in</button>
+    </form>
+    <button class="secondary full google-button" id="googleSignIn" type="button">Continue with Google</button>
+    <button class="auth-text-button" id="forgotPassword" type="button">Forgot password?</button>
+    <p class="auth-switch"><span id="authSwitchText">New to LifeVault?</span> <button class="auth-text-button" id="authSwitch" type="button">Create an account</button></p>
+    <p id="authMessage" class="auth-message" role="status"></p>
+  </div>
+</section>
+
+<div class="layout" id="appLayout" hidden>
 
   <aside class="sidebar">
     <a class="brand" href="#" data-nav="dashboard">
@@ -59,6 +78,8 @@
       </div>
       <div class="topbar-actions">
         <span class="today-label" data-i18n="yourProgress">YOUR TIME. YOUR PROGRESS.</span>
+        <span id="signedInEmail" class="signed-in-email"></span>
+        <button id="signOutButton" class="secondary" type="button">Sign out</button>
         <button id="theme" class="icon-btn" aria-label="Toggle theme" data-i18n-title="toggleTheme">☼</button>
       </div>
     </header>
@@ -303,5 +324,6 @@
 </dialog>
 
 <script type="module" src="app.js"></script>
+<script type="module" src="firebase-auth.js"></script>
 </body>
 </html>
